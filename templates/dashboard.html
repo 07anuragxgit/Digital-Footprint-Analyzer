@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Security Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container fade-in">
+    <!-- Top Chart Section -->
+    <div class="glass-panel chart-container hover-lift">
+        <h3>System Risk Distribution</h3>
+        <canvas id="riskChart"></canvas>
+    </div>
+
+    <!-- Mapped Data Section -->
+    <div class="glass-panel tables-container">
+        <h3>Stored Digital Footprints</h3>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Platform</th>
+                        <th>Data Bound</th>
+                        <th>Sensitivity</th>
+                        <th>Permission Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for map in mappings %}
+                    <tr class="table-row">
+                        <td>{{ map['user_name'] }}</td>
+                        <td>{{ map['platform_name'] }}</td>
+                        <td>{{ map['data_type'] }}</td>
+                        <td>
+                            <span class="badge risk-{{ map['sensitivity_level']|lower }}">{{ map['sensitivity_level'] }}</span>
+                        </td>
+                        <td>{{ map['permission_type'] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No digital footprint data found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Breach Logs Section -->
+    <div class="glass-panel tables-container">
+        <h3>Platform Breach Logs</h3>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Breach Date</th>
+                        <th>Severity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in breaches %}
+                    <tr class="table-row">
+                        <td>{{ log['platform_name'] }}</td>
+                        <td>{{ log['breach_date'] }}</td>
+                        <td>
+                            <span class="badge risk-{{ log['severity']|lower }}">{{ log['severity'] }}</span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center">No breach logs recorded. System secure.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Embed Risk Data for JS -->
+<script id="riskData" type="application/json">
+    {{ risk_data|tojson }}
+</script>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const riskDataText = document.getElementById('riskData').textContent;
+        const riskData = JSON.parse(riskDataText);
+
+        const ctx = document.getElementById('riskChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+                datasets: [{
+                    label: '# of Data Types',
+                    data: [riskData.Low, riskData.Medium, riskData.High],
+                    backgroundColor: [
+                        'rgba(0, 255, 128, 0.7)',
+                        'rgba(255, 204, 0, 0.7)',
+                        'rgba(255, 51, 102, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(0, 255, 128, 1)',
+                        'rgba(255, 204, 0, 1)',
+                        'rgba(255, 51, 102, 1)'
+                    ],
+                    borderWidth: 1,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            color: '#e0e0e0',
+                            font: { family: 'Inter', size: 14 }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

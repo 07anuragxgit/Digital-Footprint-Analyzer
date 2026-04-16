@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Overview{% endblock %}
+
+{% block content %}
+<div class="index-container fade-in">
+    <div class="welcome-card glass-panel">
+        <h2>Welcome to the Digital Footprint Analyzer</h2>
+        <p>Your comprehensive tool for tracking, analyzing, and protecting personal data across multiple platforms. Identify risks before they become breaches.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card glass-panel hover-lift">
+            <div class="stat-icon neon-blue">👥</div>
+            <div class="stat-info">
+                <h3>Total Users</h3>
+                <p class="stat-value neon-text">{{ users_count }}</p>
+            </div>
+        </div>
+        <div class="stat-card glass-panel hover-lift">
+            <div class="stat-icon neon-purple">🌐</div>
+            <div class="stat-info">
+                <h3>Tracked Platforms</h3>
+                <p class="stat-value neon-text-alt">{{ platforms_count }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

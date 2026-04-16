@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Manage System Data{% endblock %}
+
+{% block content %}
+<div class="add-container fade-in">
+    <!-- Tabs Navigation -->
+    <div class="tabs glass-panel">
+        <button class="tab-btn active" data-target="tab-user">User</button>
+        <button class="tab-btn" data-target="tab-platform">Platform</button>
+        <button class="tab-btn" data-target="tab-datatype">Data Type</button>
+        <button class="tab-btn" data-target="tab-mapping">Assign Data</button>
+        <button class="tab-btn" data-target="tab-breach">Record Breach</button>
+    </div>
+
+    <!-- Forms Area -->
+    <div class="forms-wrapper">
+        <!-- Add User -->
+        <div class="form-card glass-panel tab-content active" id="tab-user">
+            <h3>Add New User</h3>
+            <form action="{{ url_for('add_data') }}" method="POST">
+                <input type="hidden" name="action" value="add_user">
+                <div class="form-group input-anim">
+                    <input type="text" name="name" required placeholder=" ">
+                    <label>User Full Name</label>
+                </div>
+                <button type="submit" class="cyber-btn"><span>Submit</span></button>
+            </form>
+        </div>
+
+        <!-- Add Platform -->
+        <div class="form-card glass-panel tab-content" id="tab-platform">
+            <h3>Add Platform</h3>
+            <form action="{{ url_for('add_data') }}" method="POST">
+                <input type="hidden" name="action" value="add_platform">
+                <div class="form-group input-anim">
+                    <input type="text" name="platform_name" required placeholder=" ">
+                    <label>Platform Name (e.g. Facebook, Google)</label>
+                </div>
+                <button type="submit" class="cyber-btn"><span>Submit</span></button>
+            </form>
+        </div>
+
+        <!-- Add Data Type -->
+        <div class="form-card glass-panel tab-content" id="tab-datatype">
+            <h3>Add Data Type</h3>
+            <form action="{{ url_for('add_data') }}" method="POST">
+                <input type="hidden" name="action" value="add_data_type">
+                <div class="form-group input-anim">
+                    <input type="text" name="data_type" required placeholder=" ">
+                    <label>Data Attribute (e.g. Location, Contacts)</label>
+                </div>
+                <div class="form-group input-anim">
+                    <select name="sensitivity_level" required>
+                        <option value="" disabled selected></option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                    <label>Sensitivity Level</label>
+                </div>
+                <button type="submit" class="cyber-btn"><span>Submit</span></button>
+            </form>
+        </div>
+
+        <!-- Add Mapping -->
+        <div class="form-card glass-panel tab-content" id="tab-mapping">
+            <h3>Assign Data to Platform</h3>
+            <form action="{{ url_for('add_data') }}" method="POST">
+                <input type="hidden" name="action" value="add_mapping">
+                
+                <div class="form-group">
+                    <label class="static-label">Select User</label>
+                    <select name="user_id" required class="cyber-select">
+                        <option value="" disabled selected>-- Choose User --</option>
+                        {% for u in users %}
+                        <option value="{{ u['user_id'] }}">{{ u['name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="static-label">Select Platform</label>
+                    <select name="platform_id" required class="cyber-select">
+                        <option value="" disabled selected>-- Choose Platform --</option>
+                        {% for p in platforms %}
+                        <option value="{{ p['platform_id'] }}">{{ p['platform_name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="static-label">Select Data Type</label>
+                    <select name="data_id" required class="cyber-select">
+                        <option value="" disabled selected>-- Choose Data --</option>
+                        {% for d in data_types %}
+                        <option value="{{ d['data_id'] }}">{{ d['data_type'] }} ({{ d['sensitivity_level'] }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="static-label">Permission Granted</label>
+                    <select name="permission_id" required class="cyber-select">
+                        <option value="" disabled selected>-- Choose Status --</option>
+                        {% for perm in permissions %}
+                        <option value="{{ perm['permission_id'] }}">{{ perm['permission_type'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="cyber-btn"><span>Create Mapping</span></button>
+            </form>
+        </div>
+
+        <!-- Add Breach Log -->
+        <div class="form-card glass-panel tab-content" id="tab-breach">
+            <h3>Record Security Breach</h3>
+            <form action="{{ url_for('add_data') }}" method="POST">
+                <input type="hidden" name="action" value="add_breach">
+                <div class="form-group">
+                    <label class="static-label">Platform</label>
+                    <select name="platform_id" required class="cyber-select">
+                        <option value="" disabled selected>-- Choose Platform --</option>
+                        {% for p in platforms %}
+                        <option value="{{ p['platform_id'] }}">{{ p['platform_name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group input-anim">
+                    <input type="date" name="breach_date" required placeholder=" ">
+                    <label>Breach Date</label>
+                </div>
+                <div class="form-group input-anim">
+                    <select name="severity" required>
+                        <option value="" disabled selected></option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                    <label>Severity</label>
+                </div>
+                <button type="submit" class="cyber-btn alert-btn"><span>Log Breach</span></button>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
